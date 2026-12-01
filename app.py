@@ -1,3 +1,4 @@
+
 import base64
 import glob
 import os
@@ -8,6 +9,9 @@ import streamlit as st
 PHONE_DISPLAY = "+91 88308 81128"
 PHONE_WA = "918830881128"
 EMAIL = "Skybounddigital014@gmail.com"
+
+# Paste your Instagram profile link between the quotes, for example "https://www.instagram.com/yourname"
+INSTAGRAM_URL = "https://www.instagram.com/_skybound_digital_marketing/"
 
 # Optional: YouTube or other video links. Videos in the "videos" folder show automatically.
 VIDEO_LINKS = [
@@ -93,18 +97,47 @@ background:linear-gradient(135deg,#fff 0%,#EAF1FF 100%);border:1px solid var(--l
 .foot{background:var(--navy);color:#C5D3F5;border-radius:24px;padding:30px 36px;margin-top:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;}
 .foot b{color:#fff;font-family:'Sora',sans-serif;}
 .foot a{color:#fff;}
+@keyframes shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+@keyframes draw{0%{stroke-dashoffset:900;opacity:0}12%{opacity:.4}55%{stroke-dashoffset:0;opacity:.4}85%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes head{0%,50%{opacity:0}62%,80%{opacity:.4}95%,100%{opacity:0}}
+@keyframes sweep{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(120deg,#fff,#E4EDFF,#D3E3FF,#fff);background-size:300% 300%;animation:shift 14s ease infinite;}
+.hero>.cloud{position:absolute;z-index:0;width:170px;height:85px;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath fill='%230B4FE0' d='M30 56C10 56 5 32 24 28 24 10 50 4 60 20 74 8 98 18 96 36 112 38 112 56 94 56Z'/%3E%3C/svg%3E") no-repeat center/contain;animation:drift 40s linear infinite;}
+.hero>.c1{top:12%;animation-duration:46s;}
+.hero>.c2{top:58%;width:120px;height:60px;opacity:.1;animation-duration:34s;animation-delay:-14s;}
+.hero>.c3{top:80%;width:200px;height:100px;opacity:.08;animation-duration:58s;animation-delay:-30s;}
+.hero>.arrowfx{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;}
+.arrowfx path{fill:none;stroke:#0B4FE0;stroke-width:10;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 7s ease-in-out infinite;}
+.arrowfx polygon{fill:#0B4FE0;opacity:0;animation:head 7s ease-in-out infinite;}
+.logobox{animation:bob 6s ease-in-out infinite;}
+.hero h1 em{background-size:200% 100%;animation:shift 5s ease infinite;}
+.btn.p{position:relative;overflow:hidden;}
+.btn.p:after{content:"";position:absolute;top:0;left:0;width:35%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:sweep 3.5s ease-in-out infinite;}
+.cta{background:linear-gradient(120deg,var(--blue),var(--sky),var(--navy),var(--blue));background-size:300% 300%;animation:shift 10s ease infinite;}
+.st-key-videos{background:linear-gradient(135deg,var(--navy),#0A2A8F,#0B4FE0,var(--navy));background-size:300% 300%;animation:shift 16s ease infinite;}
+@supports (animation-timeline:view()){.card,.step{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 35%;}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;}.arrowfx{display:none;}}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding:40px 26px;}.grid,.steps{grid-template-columns:1fr;}.links a:not(.btn){display:none;}.st-key-videos{padding:26px 18px;}}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
 
 # ---------- Nav + hero ----------
+HERO_FX = ('<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>'
+    '<svg class="arrowfx" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    '<path d="M20 390 C200 390 330 300 450 210 S650 90 735 55"/><polygon points="778,34 716,40 746,78"/></svg>')
+
+IG_NAV = f'<a href="{INSTAGRAM_URL}" target="_blank">Instagram</a>' if INSTAGRAM_URL else ""
+IG_FOOT = f'<br><a href="{INSTAGRAM_URL}" target="_blank">Instagram</a>' if INSTAGRAM_URL else ""
 st.markdown(
     '<div class="nav"><a class="brand" href="#top">Sky<span>Bound</span></a>'
-    '<div class="links"><a href="#services">Services</a><a href="#process">How we work</a><a href="#work">Videos</a>'
+    '<div class="links"><a href="#services">Services</a><a href="#process">How we work</a><a href="#work">Videos</a>' + IG_NAV +
     f'<a class="btn p" href="https://wa.me/{PHONE_WA}" target="_blank">WhatsApp us</a></div></div>'
     '<div id="top"></div>'
-    '<div class="hero"><div>'
+    '<div class="hero">' + HERO_FX + '<div>'
     '<span class="pill">Digital Marketing Agency</span>'
     '<h1>Helping brands grow <em>beyond limits</em></h1>'
     '<p>We turn followers into customers with social media, SEO, ads, video and websites, all from one team.</p>'
@@ -152,6 +185,8 @@ with st.container(key="videos"):
                 st.caption(title)
     else:
         st.info("Videos coming soon. Add .mp4 files to the videos folder or YouTube links to VIDEO_LINKS.")
+    if INSTAGRAM_URL:
+        st.link_button("Follow us on Instagram", INSTAGRAM_URL)
 
 # ---------- CTA + contact ----------
 st.markdown(
@@ -180,7 +215,7 @@ with st.container(key="contact"):
 # ---------- Footer ----------
 st.markdown(
     f'<div class="foot"><div><b>SkyBound Digital Marketing Agency</b><br>Turning followers into customers.</div>'
-    f'<div>{PHONE_DISPLAY}<br><a href="mailto:{EMAIL}">{EMAIL}</a></div>'
+    f'<div>{PHONE_DISPLAY}<br><a href="mailto:{EMAIL}">{EMAIL}</a>{IG_FOOT}</div>'
     '<div>© 2026 SkyBound · Founder: Satish Kendre</div></div>',
     unsafe_allow_html=True,
 )
