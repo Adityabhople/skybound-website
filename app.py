@@ -120,12 +120,55 @@ background:linear-gradient(135deg,#fff 0%,#EAF1FF 100%);border:1px solid var(--l
 .st-key-videos{background:linear-gradient(135deg,var(--navy),#0A2A8F,#0B4FE0,var(--navy));background-size:300% 300%;animation:shift 16s ease infinite;}
 @supports (animation-timeline:view()){.card,.step{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 35%;}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;}.arrowfx{display:none;}}
+/* ---- visibility fixes: force readable light form + text on every device ---- */
+:root,.stApp{color-scheme:light;}
+[data-testid="stAppViewContainer"],[data-testid="stHeader"]{background:transparent!important;}
+.stApp p,.stApp li{color:var(--ink);}
+[data-testid="stWidgetLabel"] p,[data-testid="stWidgetLabel"] label,label{color:var(--navy)!important;font-weight:700!important;font-size:1rem!important;}
+input,textarea{background:#fff!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;caret-color:var(--blue);}
+input::placeholder,textarea::placeholder{color:#8A96B8!important;-webkit-text-fill-color:#8A96B8!important;}
+[data-baseweb="input"],[data-baseweb="textarea"],[data-baseweb="select"]>div{background:#fff!important;border:1.5px solid #B9CBF2!important;border-radius:12px!important;}
+[data-baseweb="input"]:focus-within,[data-baseweb="textarea"]:focus-within,[data-baseweb="select"]>div:focus-within{border-color:var(--blue)!important;box-shadow:0 0 0 4px rgba(11,79,224,.15)!important;}
+[data-baseweb="select"] *{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;}
+[data-baseweb="select"] svg{fill:var(--blue)!important;}
+[data-baseweb="popover"] *,[data-baseweb="menu"],ul[role="listbox"]{background:#fff!important;color:var(--ink)!important;}
+[data-baseweb="popover"] li:hover,[data-baseweb="popover"] li[aria-selected="true"]{background:#E3ECFF!important;}
+.stFormSubmitButton button,.stLinkButton a,.stButton button{background:linear-gradient(120deg,var(--blue),var(--sky))!important;color:#fff!important;border:0!important;border-radius:12px!important;font-weight:700!important;padding:.65rem 1.6rem!important;box-shadow:0 10px 24px rgba(11,79,224,.3);transition:transform .15s,box-shadow .15s;}
+.stFormSubmitButton button *,.stLinkButton a *,.stButton button *{color:#fff!important;}
+.stFormSubmitButton button:hover,.stLinkButton a:hover,.stButton button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,79,224,.4);}
+[data-testid="stAlert"]{background:#EAF3FF!important;border:1px solid #B9CBF2;border-radius:14px;}
+[data-testid="stAlert"] *{color:var(--ink)!important;}
+.st-key-videos [data-testid="stAlert"]{background:rgba(255,255,255,.12)!important;border:1px dashed rgba(255,255,255,.5);}
+.st-key-videos [data-testid="stAlert"] *{color:#fff!important;}
+.st-key-videos [data-testid="stCaptionContainer"] *{color:#C5D3F5!important;}
+.st-key-contact h3{color:var(--navy)!important;}
+/* ---- full-page animation ---- */
+@keyframes blobs{0%{background-position:0% 0%,100% 20%,50% 100%}100%{background-position:30% 40%,70% 60%,40% 60%}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(11,79,224,.35)}70%,100%{box-shadow:0 0 0 14px rgba(11,79,224,0)}}
+@keyframes grow{from{width:40px}to{width:130px}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{box-shadow:0 24px 60px rgba(6,21,74,.18)}50%{box-shadow:0 24px 70px rgba(11,79,224,.45)}}
+.stApp:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(500px 400px at 10% 10%,rgba(11,79,224,.14),transparent 70%),radial-gradient(520px 420px at 90% 30%,rgba(10,120,209,.14),transparent 70%),radial-gradient(600px 450px at 50% 100%,rgba(6,21,74,.10),transparent 70%);background-repeat:no-repeat;background-size:100% 100%;animation:blobs 16s ease-in-out infinite alternate;}
+.block-container{position:relative;z-index:1;}
+.hero .pill,.hero h1,.hero p,.hero .row{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;}
+.hero .pill{animation-delay:.1s}.hero h1{animation-delay:.25s}.hero p{animation-delay:.4s}.hero .row{animation-delay:.55s}
+.logobox{animation:bob 6s ease-in-out infinite,glow 4s ease-in-out infinite;}
+.ic{animation:ring 2.8s ease-out infinite;}
+.sec h2:after{content:"";display:block;height:5px;border-radius:9px;margin-top:12px;background:linear-gradient(90deg,var(--blue),var(--sky));animation:grow 2.6s ease-in-out infinite alternate;}
+.step b{display:inline-block;animation:ring 3s ease-out infinite;border-radius:99px;padding:2px 10px;background:#E3ECFF;}
+.wave{overflow:hidden;height:56px;margin:14px 0 0;}
+.wave svg{width:200%;height:100%;display:block;animation:slide 9s linear infinite;}
+.wave path{fill:var(--blue);opacity:.16;}
+.st-key-contact{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,var(--blue),var(--sky),var(--navy),var(--blue)) border-box;background-size:100% 100%,300% 300%;animation:shift 8s ease infinite;}
+.foot{background:linear-gradient(120deg,var(--navy),#0A2A8F,var(--navy));background-size:300% 300%;animation:shift 14s ease infinite;}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding:40px 26px;}.grid,.steps{grid-template-columns:1fr;}.links a:not(.btn){display:none;}.st-key-videos{padding:26px 18px;}}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
 
 # ---------- Nav + hero ----------
+WAVE = ('<div class="wave"><svg viewBox="0 0 2400 80" preserveAspectRatio="none" aria-hidden="true">'
+        '<path d="M0 40 C150 0 350 80 600 40 S1050 0 1200 40 C1350 0 1550 80 1800 40 S2250 0 2400 40 V80 H0Z"/></svg></div>')
 HERO_FX = ('<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>'
     '<svg class="arrowfx" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
     '<path d="M20 390 C200 390 330 300 450 210 S650 90 735 55"/><polygon points="778,34 716,40 746,78"/></svg>')
@@ -143,7 +186,7 @@ st.markdown(
     '<p>We turn followers into customers with social media, SEO, ads, video and websites, all from one team.</p>'
     f'<div class="row"><a class="btn p" href="https://wa.me/{PHONE_WA}" target="_blank">Get a free consultation</a>'
     '<a class="btn o" href="#services">See our services</a></div></div>'
-    f'<div class="logobox"><img src="data:image/jpeg;base64,{logo_b64}" alt="SkyBound logo"></div></div>',
+    f'<div class="logobox"><img src="data:image/jpeg;base64,{logo_b64}" alt="SkyBound logo"></div></div>' + WAVE,
     unsafe_allow_html=True,
 )
 
