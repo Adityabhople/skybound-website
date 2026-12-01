@@ -169,7 +169,14 @@ st.markdown(
 )
 
 # ---------- Videos ----------
-files = sorted(f for ext in ("mp4", "mov", "webm", "m4v") for f in glob.glob(f"videos/*.{ext}"))
+VIDEO_EXT = (".mp4", ".mov", ".webm", ".m4v")
+files = sorted(
+    os.path.join(d, f)
+    for d in ("videos", ".")
+    if os.path.isdir(d)
+    for f in os.listdir(d)
+    if f.lower().endswith(VIDEO_EXT)
+)
 items = [(os.path.splitext(os.path.basename(f))[0].replace("_", " ").replace("-", " ").title(), f) for f in files]
 items += [(v["title"], v["url"]) for v in VIDEO_LINKS]
 
