@@ -22,7 +22,7 @@ SERVICES = [
     ("🎬", "Influencer Marketing Videos", "Creator-led videos that build trust and bring in customers."),
 ]
 
-st.set_page_config(page_title="SkyBound Digital Marketing Agency", page_icon="assets/logo.jpg", layout="wide")
+st.set_page_config(page_title="SkyBound Digital Marketing Agency", page_icon="logo.jpg", layout="wide")
 
 st.markdown(
     """
@@ -57,7 +57,7 @@ with left:
     b1.link_button("Chat on WhatsApp", f"https://wa.me/{PHONE_WHATSAPP}", type="primary", use_container_width=True)
     b2.link_button("Call us", f"tel:+{PHONE_WHATSAPP}", use_container_width=True)
 with right:
-    st.image("assets/logo.jpg", use_container_width=True)
+    st.image("logo.jpg", use_container_width=True)
 
 # ---------- Services ----------
 st.markdown("## Our services")
